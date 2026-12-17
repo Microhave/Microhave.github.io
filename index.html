@@ -1,33 +1,554 @@
 <!DOCTYPE html>
-<html>
-<head> <script charset="UTF-8" id="LA_COLLECT" src="//sdk.51.la/js-sdk-pro.min.js"></script>
-<script>LA.init({id:"3Hgi6c7aS3RkR9JN",ck:"3Hgi6c7aS3RkR9JN",autoTrack:true,hashMode:true,screenRecord:true})</script></head>
-<meta charset="utf-8"> 
-<title>个人网站（曹）(https://microhave.github.io/)</title> 
-<h0 style="font-family:verdana;color:brown;font-size:40px">Welcome!!! My friends.
-<body>这是HTML5格式的网站
-<p> </p>
-  <img scr"https://pic1.zhimg.com/v2-cdaad270c3cda38e77bc970693102b88_r.jpg"alt="中考必胜!">
-  <h1 style="font-family:FangSong;color:red;font-size:70px">中考必胜!!!   全体上岸!!!   目标二中，向前冲!   加油!   加油!   加油!
-<p> </p>
-<h1 style="font-family:verdana;color:green;font-size:60px">欢迎来到我的网站</h1>
-<p style="font-family:arial;color:brown;font-size:20px;">若网站有问题，或有什么建议，请联系，我的QQ：2817200298</p>
-<h2 style="font-family:arial;color:black;font-size:20px;">有点简陋，请勿嘲笑，不喜勿喷。
-<p> </p>
-  <html> </html><a href="github.com" target="_blank">本站由GitHub提供技术支持 </a>
-<p> </p>
-  <html> </html><a href="https://github.com/Microhave/Microhave.github.io/" target="_blank">这是我在github的项目，如果喜欢，请给我一个免费的星星/star（单击该字条）</a>
-<p> </p>
-  <html> </html><a herf="http://www.aloask.com/html_editor_app/html_games/2048/" target="_blank">一起玩2048吧 </a>
-<p>ikun</p>
-  <h4>图片：</h4><img src="https://i01piccdn.sogoucdn.com/aaf75d99af80e806"alt="ikun">
-<p>网站推荐（单击文字）</p>
-  <html>1-</html><a href="https://www.imgpilot.com/">ai补充绘画</a>
-  
-<p> </p>
-  <h5 style="fort-family:STKaiti;color:purple;font-size:40px;text-align:center">山气日夕佳，飞鸟相与还。</h5>
-  <h6 style="fort-family:STKaiti;color:purple;font-size:40px;text-align:center">额然回首，那人却在灯火阑珊处。</h6>
-<p> </p>
-  <
-  <h7 style="color:pink;font-size:30px">统计数据
-    <script id="LA-DATA-WIDGET" crossorigin="anonymous" charset="UTF-8" src="https://v6-widget.51.la/v6/3Hgi6c7aS3RkR9JN/quote.js?theme=#1690FF,#333333,#999999,#333333,#FFFFFF,#1690FF,14&col=true&f=14"></script>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<title>高考倒计时 · Microhave</title>
+<meta name="description" content="距离高考还有多少天？实时倒计时、进度追踪与个人主页。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230b1020'/%3E%3Cpath d='M50 22 L78 36 L50 50 L22 36 Z' fill='%2322d3ee'/%3E%3Cpath d='M28 44 L28 62 C28 62 38 72 50 72 C62 72 72 62 72 62 L72 44' stroke='%238b5cf6' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#05070d;
+  --bg-2:#080b14;
+  --line:rgba(148,163,184,.14);
+  --txt:#e8eefc;
+  --muted:#8b9bb4;
+  --cyan:#22d3ee;
+  --violet:#8b5cf6;
+  --mint:#34d399;
+  --amber:#fbbf24;
+  --glass:rgba(18,24,40,.55);
+  --radius:20px;
+  --font:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--txt);
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+/* ---------- 背景层 ---------- */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;opacity:.75;pointer-events:none}
+.aurora{position:fixed;inset:-20% -10%;z-index:-1;pointer-events:none;opacity:.8}
+.aurora i{position:absolute;display:block;border-radius:50%;mix-blend-mode:screen}
+.aurora i:nth-child(1){width:52vmax;height:52vmax;left:-10vmax;top:-8vmax;background:radial-gradient(circle,rgba(34,211,238,.30),rgba(34,211,238,.10) 38%,transparent 70%);animation:drift1 26s ease-in-out infinite}
+.aurora i:nth-child(2){width:46vmax;height:46vmax;right:-12vmax;top:6vmax;background:radial-gradient(circle,rgba(139,92,246,.28),rgba(139,92,246,.09) 40%,transparent 70%);animation:drift2 32s ease-in-out infinite}
+.aurora i:nth-child(3){width:44vmax;height:44vmax;left:22vw;bottom:-16vmax;background:radial-gradient(circle,rgba(52,211,153,.18),rgba(52,211,153,.06) 40%,transparent 70%);animation:drift3 38s ease-in-out infinite}
+@keyframes drift1{50%{transform:translate3d(8vmax,6vmax,0) scale(1.12)}}
+@keyframes drift2{50%{transform:translate3d(-7vmax,9vmax,0) scale(1.08)}}
+@keyframes drift3{50%{transform:translate3d(6vmax,-8vmax,0) scale(1.15)}}
+.grid{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 20%,transparent 78%);
+  mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 20%,transparent 78%);
+}
+.spot{position:fixed;width:520px;height:520px;left:0;top:0;z-index:0;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,rgba(34,211,238,.10),transparent 62%);
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .5s;will-change:transform}
+body.has-pointer .spot{opacity:1}
+
+/* ---------- 布局 ---------- */
+main{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 22px 72px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 0 10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(52,211,153,.16);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(52,211,153,0)}}
+.nav a.ghost{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:999px;transition:.25s;white-space:nowrap}
+.nav a.ghost:hover{color:var(--txt);border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.08)}
+
+/* ---------- Hero ---------- */
+.hero{padding:clamp(28px,7vw,64px) 0 clamp(20px,4vw,32px);text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);
+  border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.06);padding:7px 14px;border-radius:999px;margin-bottom:26px}
+.eyebrow span{width:6px;height:6px;border-radius:50%;background:var(--cyan);animation:pulse 2s infinite}
+h1{font-size:clamp(34px,9vw,68px);line-height:1.08;letter-spacing:-.02em;font-weight:800;
+  background:linear-gradient(120deg,#fff 8%,#a5f3fc 38%,#c4b5fd 68%,#fff 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;background-size:220% 100%;
+  animation:sheen 9s linear infinite}
+@keyframes sheen{to{background-position:220% 0}}
+.sub{margin-top:16px;color:var(--muted);font-size:clamp(14px,3.6vw,17px);min-height:1.7em}
+.sub b{color:var(--txt);font-weight:600}
+.cursor{display:inline-block;width:2px;height:1em;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ---------- 倒计时 ---------- */
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,2.2vw,18px);margin:clamp(28px,6vw,44px) 0 0}
+.unit{position:relative;border-radius:var(--radius);padding:clamp(14px,4vw,26px) 6px clamp(10px,2.4vw,16px);
+  background:linear-gradient(160deg,rgba(30,41,66,.72),rgba(12,17,30,.86));
+  border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  overflow:hidden;box-shadow:0 18px 40px -24px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)}
+.unit::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(140deg,rgba(34,211,238,.55),transparent 42%,transparent 60%,rgba(139,92,246,.45));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;opacity:.75;pointer-events:none}
+.unit::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(34,211,238,.85),transparent);opacity:.6}
+.num{display:block;font-family:var(--mono);font-weight:700;font-size:clamp(30px,9vw,62px);line-height:1.05;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#ffffff,#9fb6d8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num.tick{animation:tick .42s cubic-bezier(.2,.9,.3,1)}
+@keyframes tick{0%{transform:translateY(-14%) scale(.94);opacity:.35;filter:blur(2px)}100%{transform:none;opacity:1;filter:none}}
+.lbl{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:8px;color:var(--muted);text-transform:uppercase}
+.lbl b{font-weight:500;font-size:clamp(11px,2.9vw,13px);letter-spacing:.06em;color:#a9bcd6}
+.lbl em{font-style:normal;font-family:var(--mono);font-size:clamp(8px,2.1vw,9.5px);letter-spacing:.16em;opacity:.62}
+.unit.days .num{background:linear-gradient(180deg,#ecfeff,#22d3ee);-webkit-background-clip:text;background-clip:text}
+.target{margin-top:20px;font-family:var(--mono);font-size:clamp(11px,2.9vw,13px);color:var(--muted);letter-spacing:.08em}
+.target b{color:var(--cyan);font-weight:600}
+
+/* ---------- 按钮 ---------- */
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(24px,5vw,34px)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-size:14px;font-weight:600;
+  text-decoration:none;transition:transform .25s,box-shadow .25s,border-color .25s,background .25s;border:1px solid transparent}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.primary{color:#04121a;background:linear-gradient(120deg,#67e8f9,#22d3ee 46%,#a78bfa);box-shadow:0 14px 34px -14px rgba(34,211,238,.75)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 20px 42px -14px rgba(34,211,238,.9)}
+.btn.ghost{color:var(--txt);border-color:var(--line);background:rgba(255,255,255,.03)}
+.btn.ghost:hover{transform:translateY(-2px);border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.1)}
+
+/* ---------- 卡片 ---------- */
+section.block{margin-top:clamp(44px,9vw,76px)}
+.head{display:flex;align-items:baseline;gap:12px;margin-bottom:20px}
+.head h2{font-size:clamp(18px,4.6vw,24px);letter-spacing:-.01em}
+.head em{font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:clamp(18px,4.5vw,26px)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,2.4vw,16px)}
+.stat{text-align:center;padding:clamp(16px,4vw,24px) 8px}
+.stat .v{font-family:var(--mono);font-size:clamp(22px,6.4vw,34px);font-weight:700;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff,#8fa8c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .k{font-size:12px;color:var(--muted);letter-spacing:.1em;margin-top:4px}
+
+.progress-wrap{display:flex;flex-direction:column;gap:14px}
+.bar{position:relative;height:12px;border-radius:999px;background:rgba(148,163,184,.12);overflow:hidden;isolation:isolate}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;display:block;
+  background:linear-gradient(90deg,#22d3ee,#8b5cf6 62%,#f472b6);box-shadow:0 0 22px rgba(139,92,246,.65);
+  transition:width 1.4s cubic-bezier(.16,1,.3,1)}
+.bar i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+  transform:translateX(-100%);animation:flow 2.6s ease-in-out infinite}
+@keyframes flow{60%,100%{transform:translateX(100%)}}
+.progress-meta{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.06em}
+.progress-meta b{color:var(--txt)}
+
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:14px}
+.link{display:flex;align-items:center;gap:14px;padding:18px;border-radius:16px;text-decoration:none;color:var(--txt);
+  border:1px solid var(--line);background:rgba(255,255,255,.025);transition:.3s;position:relative;overflow:hidden}
+.link:hover{transform:translateY(-3px);border-color:rgba(34,211,238,.42);background:rgba(34,211,238,.06)}
+.link .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(150deg,rgba(34,211,238,.18),rgba(139,92,246,.18));border:1px solid var(--line)}
+.link .ic svg{width:19px;height:19px;stroke:var(--cyan)}
+.link .t{font-size:14.5px;font-weight:600;line-height:1.35}
+.link .d{font-size:12px;color:var(--muted);margin-top:2px}
+.link .arrow{margin-left:auto;color:var(--muted);transition:.3s;font-size:16px}
+.link:hover .arrow{color:var(--cyan);transform:translateX(3px)}
+
+.quote{text-align:center;padding:clamp(26px,6vw,40px) 18px}
+.quote p{font-size:clamp(15px,4vw,20px);line-height:2;letter-spacing:.06em;
+  background:linear-gradient(120deg,#e2e8f0,#a5b4fc,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.quote small{display:block;margin-top:14px;color:var(--muted);font-size:12px;letter-spacing:.18em;font-family:var(--mono)}
+
+footer{margin-top:clamp(48px,9vw,80px);padding-top:26px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12.5px;line-height:2}
+footer a{color:var(--cyan);text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* 滚动揭示 */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* 结束态 */
+body.ended .countdown{opacity:.55;filter:grayscale(.35)}
+body.ended h1{background:linear-gradient(120deg,#fca5a5,#fbbf24,#fff);-webkit-background-clip:text;background-clip:text}
+
+@media (max-width:520px){
+  main{padding:0 16px 56px}
+  .nav a.ghost{padding:7px 12px;font-size:12px}
+  .stats{grid-template-columns:1fr}
+  .stat{display:flex;align-items:center;justify-content:space-between;text-align:left;padding:16px 18px}
+  .stat .k{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grid" aria-hidden="true"></div>
+<div class="spot" id="spot" aria-hidden="true"></div>
+
+<main>
+  <nav class="nav">
+    <div class="brand"><span class="dot"></span>Microhave</div>
+    <a class="ghost" href="https://github.com/Microhave" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow"><span></span>Countdown to Gaokao</div>
+    <h1 id="title">高考倒计时</h1>
+    <p class="sub"><span id="typed"></span><span class="cursor" aria-hidden="true"></span></p>
+
+    <div class="countdown" role="timer" aria-live="off">
+      <div class="unit days"><span class="num" id="d">--</span><span class="lbl"><b>天</b><em>Days</em></span></div>
+      <div class="unit"><span class="num" id="h">--</span><span class="lbl"><b>时</b><em>Hours</em></span></div>
+      <div class="unit"><span class="num" id="m">--</span><span class="lbl"><b>分</b><em>Min</em></span></div>
+      <div class="unit"><span class="num" id="s">--</span><span class="lbl"><b>秒</b><em>Sec</em></span></div>
+    </div>
+
+    <p class="target">目标 · <b id="targetText">2027 年 6 月 7 日 09:00</b></p>
+
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/Microhave/Microhave.github.io" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+        给个 Star
+      </a>
+      <a class="btn ghost" href="./old_web/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        旧版网站
+      </a>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="head"><h2>数据面板</h2><em>Overview</em></div>
+    <div class="stats">
+      <div class="card stat"><div class="v" id="statLeft">--</div><div class="k">剩余天数</div></div>
+      <div class="card stat"><div class="v" id="statPassed">--</div><div class="k">已走过</div></div>
+      <div class="card stat"><div class="v" id="statWeek">--</div><div class="k">高中第几周</div></div>
+    </div>
+  </section>
+
+  <section class="block reveal" id="progress">
+    <div class="head"><h2>进度条</h2><em>Progress</em></div>
+    <div class="card progress-wrap">
+      <div class="bar"><i id="bar"></i></div>
+      <div class="progress-meta">
+        <span>2024.09.01 起点</span>
+        <span><b id="pct">0%</b></span>
+        <span>2027.06.07 终点</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="head"><h2>常用入口</h2><em>Links</em></div>
+    <div class="links">
+      <a class="link" href="https://github.com/Microhave/Microhave.github.io" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13"/><path d="M8 3v18"/><path d="M12 9h5"/><path d="M12 13h5"/></svg></div>
+        <div><div class="t">本站源码</div><div class="d">Microhave.github.io</div></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link" href="http://www.aloask.com/html_editor_app/html_games/2048/" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <div><div class="t">一起玩 2048</div><div class="d">放松一下</div></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link" href="https://www.imgpilot.com/" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></div>
+        <div><div class="t">AI 补充绘画</div><div class="d">imgpilot.com</div></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="link" href="https://github.com/Microhave" target="_blank" rel="noopener">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></div>
+        <div><div class="t">我的主页</div><div class="d">github.com/Microhave</div></div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block reveal">
+    <div class="card quote">
+      <p>山气日夕佳，飞鸟相与还。<br>愿你合上笔盖的那一刻，有战士收刀入鞘的骄傲。</p>
+      <small>— 致 2027 年的自己</small>
+    </div>
+  </section>
+
+  <footer>
+    <div>联系 QQ：2817200298 · 本站由 <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a> 提供技术支持</div>
+    <div>© <span id="year">2026</span> Microhave · <a href="./old_web/">旧版页面</a></div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var TARGET = new Date(2027, 5, 7, 9, 0, 0); // 2027-06-07 09:00 高考开考
+  var START  = new Date(2024, 8, 1, 0, 0, 0); // 2024-09-01 高一开学
+  var DAY = 86400000;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var dEl=$("d"), hEl=$("h"), mEl=$("m"), sEl=$("s");
+  var prev = {d:null,h:null,m:null,s:null};
+
+  function pad(n){ return n < 10 ? "0" + n : String(n); }
+
+  function setNum(el, val, key){
+    if(prev[key] === val) return;
+    prev[key] = val;
+    el.textContent = val;
+    el.classList.remove("tick");
+    void el.offsetWidth;
+    el.classList.add("tick");
+  }
+
+  function tick(){
+    var now = Date.now();
+    var diff = TARGET.getTime() - now;
+
+    if(diff <= 0){
+      var over = -diff;
+      // 高考已开始：改为「已开考」正向计时
+      document.body.classList.add("ended");
+      $("title").textContent = "高考已开考";
+      var od = Math.floor(over / DAY);
+      setNum(dEl, pad(od), "d");
+      setNum(hEl, pad(Math.floor(over % DAY / 3600000)), "h");
+      setNum(mEl, pad(Math.floor(over % 3600000 / 60000)), "m");
+      setNum(sEl, pad(Math.floor(over % 60000 / 1000)), "s");
+      $("targetText").textContent = "已开考 · 保持冷静，正常发挥";
+      return;
+    }
+
+    var days = Math.floor(diff / DAY);
+    setNum(dEl, pad(days), "d");
+    setNum(hEl, pad(Math.floor(diff % DAY / 3600000)), "h");
+    setNum(mEl, pad(Math.floor(diff % 3600000 / 60000)), "m");
+    setNum(sEl, pad(Math.floor(diff % 60000 / 1000)), "s");
+  }
+
+  // 静态数据
+  function statics(){
+    var now = Date.now();
+    var left = Math.max(0, Math.floor((TARGET - now) / DAY));
+    var passed = Math.max(0, Math.floor((now - START) / DAY));
+    var week = Math.max(1, Math.ceil((now - START) / (7 * DAY)));
+    $("statLeft").textContent = left;
+    $("statPassed").textContent = passed;
+    $("statWeek").textContent = week;
+    var total = TARGET - START;
+    var pct = Math.min(100, Math.max(0, (now - START) / total * 100));
+    $("pct").textContent = pct.toFixed(1) + "%";
+    pendingPct = pct.toFixed(2);
+    if(barReady){
+      var b = $("bar");
+      if(b) b.style.width = pendingPct + "%";
+    }
+  }
+
+  var pendingPct = "0", barReady = false;
+  function applyBar(){
+    var bar = $("bar");
+    if(!bar) return;
+    bar.style.width = "0%";
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ bar.style.width = pendingPct + "%"; });
+    });
+  }
+
+  // 打字机
+  function typing(){
+    var lines = [
+      "把每一天都过成倒计时，也过成底气。",
+      "距离 2027 年高考，还有一段值得全力以赴的路。",
+      "慢一点没关系，别停下就好。"
+    ];
+    var el = $("typed"), li = 0, ci = 0, del = false;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(reduce){ el.textContent = lines[0]; return; }
+    function step(){
+      var text = lines[li];
+      if(!del){
+        ci++;
+        el.textContent = text.slice(0, ci);
+        if(ci === text.length){ del = true; return setTimeout(step, 2200); }
+        setTimeout(step, 78);
+      }else{
+        ci--;
+        el.textContent = text.slice(0, ci);
+        if(ci === 0){ del = false; li = (li + 1) % lines.length; return setTimeout(step, 420); }
+        setTimeout(step, 34);
+      }
+    }
+    step();
+  }
+
+  // 粒子星网
+  function particles(){
+    var cv = $("fx");
+    if(!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, pts = [], raf = 0;
+    var pointer = { x: -9999, y: -9999 };
+
+    function resize(){
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var count = Math.min(90, Math.max(28, Math.round(W * H / 22000)));
+      pts = [];
+      for(var i = 0; i < count; i++){
+        pts.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          vx: (Math.random() - .5) * .28,
+          vy: (Math.random() - .5) * .28,
+          r: Math.random() * 1.5 + .7
+        });
+      }
+    }
+
+    var last = 0, INTERVAL = 1000 / 30; // 限 30fps，省电
+    function draw(ts){
+      raf = requestAnimationFrame(draw);
+      if(ts - last < INTERVAL) return;
+      last = ts;
+      ctx.clearRect(0, 0, W, H);
+      for(var i = 0; i < pts.length; i++){
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if(p.x < 0 || p.x > W) p.vx *= -1;
+        if(p.y < 0 || p.y > H) p.vy *= -1;
+
+        var dxp = p.x - pointer.x, dyp = p.y - pointer.y;
+        var dp = Math.sqrt(dxp * dxp + dyp * dyp);
+        var near = dp < 150;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = near ? "rgba(103,232,249,.85)" : "rgba(148,197,255,.42)";
+        ctx.fill();
+
+        for(var j = i + 1; j < pts.length; j++){
+          var q = pts[j];
+          var dx = p.x - q.x, dy = p.y - q.y;
+          var dist = dx * dx + dy * dy;
+          if(dist < 15000){
+            var a = (1 - dist / 15000) * (near ? .42 : .17);
+            ctx.strokeStyle = "rgba(120,180,255," + a.toFixed(3) + ")";
+            ctx.lineWidth = .8;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function paintOnce(){
+      ctx.clearRect(0, 0, W, H);
+      for(var i = 0; i < pts.length; i++){
+        var p = pts[i];
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(148,197,255,.42)";
+        ctx.fill();
+        for(var j = i + 1; j < pts.length; j++){
+          var q = pts[j];
+          var dx = p.x - q.x, dy = p.y - q.y;
+          var dist = dx * dx + dy * dy;
+          if(dist < 15000){
+            var a = (1 - dist / 15000) * .17;
+            ctx.strokeStyle = "rgba(120,180,255," + a.toFixed(3) + ")";
+            ctx.lineWidth = .8;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function onMove(e){
+      var t = e.touches ? e.touches[0] : e;
+      pointer.x = t.clientX; pointer.y = t.clientY;
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    window.addEventListener("mousemove", onMove, { passive: true });
+    window.addEventListener("touchmove", onMove, { passive: true });
+    window.addEventListener("mouseout", function(){ pointer.x = -9999; pointer.y = -9999; });
+
+    if(reduce){ paintOnce(); }
+    else { raf = requestAnimationFrame(draw); }
+
+    document.addEventListener("visibilitychange", function(){
+      if(document.hidden){ cancelAnimationFrame(raf); }
+      else if(!reduce){ cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+    });
+  }
+
+  // 光斑跟随
+  function spotlight(){
+    var sp = $("spot");
+    if(!sp) return;
+    if(!window.matchMedia || !window.matchMedia("(pointer:fine)").matches) return;
+    document.body.classList.add("has-pointer");
+    var tx = 0, ty = 0, cx = 0, cy = 0, running = false;
+    window.addEventListener("mousemove", function(e){
+      tx = e.clientX; ty = e.clientY;
+      if(!running){ running = true; loop(); }
+    }, { passive: true });
+    function loop(){
+      cx += (tx - cx) * .12;
+      cy += (ty - cy) * .12;
+      sp.style.transform = "translate(" + cx + "px," + cy + "px) translate(-50%,-50%)";
+      if(Math.abs(tx - cx) > .4 || Math.abs(ty - cy) > .4) requestAnimationFrame(loop);
+      else running = false;
+    }
+  }
+
+  // 滚动揭示
+  function reveal(){
+    var items = document.querySelectorAll(".reveal");
+    var barBox = document.querySelector(".progress-wrap");
+
+    function armBar(){
+      if(barReady) return;
+      barReady = true;
+      applyBar();
+    }
+
+    if(!("IntersectionObserver" in window)){
+      for(var i = 0; i < items.length; i++) items[i].classList.add("in");
+      armBar();
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          en.target.classList.add("in");
+          if(barBox && en.target.contains(barBox)) armBar();
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: .16, rootMargin: "0px 0px -8% 0px" });
+    for(var j = 0; j < items.length; j++) io.observe(items[j]);
+  }
+
+  // 启动
+  tick();
+  setInterval(tick, 1000);
+  statics();
+  setInterval(statics, 60000);
+  typing();
+  particles();
+  spotlight();
+  reveal();
+  $("year").textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
