@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#faf8ef">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<title>2048</title>
+<meta name="description" content="2048 数字合并游戏，离线可玩">
+<meta name="apple-mobile-web-app-title" content="2048">
+<meta name="application-name" content="2048">
+
+<style>
+  /* 兼容 Android 4.x 自带 WebKit（Chrome 30 以前）：不使用 unprefixed flex 之外的新特性 */
+  * { -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #faf8ef; color: #776e65;
+    font-family: -apple-system, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgba(0,0,0,0);
+    -webkit-user-select: none; -webkit-touch-callout: none; user-select: none;
+    overflow: hidden;
+  }
+  #app { max-width: 460px; margin: 0 auto; padding: 10px 14px 6px; }
+
+  header { display: -webkit-box; display: flex;
+           -webkit-box-align: center; align-items: center;
+           -webkit-box-pack: justify; justify-content: space-between; }
+  .title { font-size: 32px; font-weight: bold; line-height: 1; letter-spacing: 1px; }
+  .scores { display: -webkit-box; display: flex; }
+  .score-box { background: #bbada0; -webkit-border-radius: 5px; border-radius: 5px;
+               padding: 6px 10px; margin-left: 8px; min-width: 66px; text-align: center; color: #eee4da; }
+  .score-box span { display: block; font-size: 11px; line-height: 1.2; }
+  .score-box strong { display: block; font-size: 17px; line-height: 1.25; color: #fff; }
+
+  .bar { display: -webkit-box; display: flex; margin: 10px 0; }
+  .bar button { -webkit-appearance: none; appearance: none; border: 0; outline: 0;
+    background: #8f7a66; color: #f9f6f2; font-family: inherit; font-size: 13px; font-weight: bold;
+    padding: 8px 8px; -webkit-border-radius: 6px; border-radius: 6px; margin: 0 5px 0 0; }
+  .bar button:active { background: #9f8b77; }
+  .bar button.on { background: #6b8f5e; }
+  .bar button:disabled { background: #c4b5a6; }
+
+  #board { position: relative; width: 100%; height: 100px; margin: 0 auto;
+           background: #bbada0; -webkit-border-radius: 6px; border-radius: 6px;
+           overflow: hidden; touch-action: none; }
+  #bg, #tiles { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .cellbg { position: absolute; background: rgba(238,228,218,0.35);
+           -webkit-border-radius: 4px; border-radius: 4px; }
+
+  .tile { position: absolute; left: 0; top: 0; -webkit-border-radius: 4px; border-radius: 4px;
+          font-weight: bold;
+          -webkit-transform: translate(0,0); transform: translate(0,0);
+          -webkit-transition: -webkit-transform 110ms ease-in-out,
+                              left 110ms ease-in-out, top 110ms ease-in-out;
+          transition: transform 110ms ease-in-out,
+                      left 110ms ease-in-out, top 110ms ease-in-out; }
+  .tile-inner { width: 100%; height: 100%; -webkit-border-radius: 4px; border-radius: 4px;
+                display: -webkit-box; display: flex;
+                -webkit-box-align: center; align-items: center;
+                -webkit-box-pack: center; justify-content: center;
+                background: #eee4da; color: #776e65; }
+
+  .v2 { background: #eee4da; color: #776e65; }
+  .v4 { background: #ede0c8; color: #776e65; }
+  .v8 { background: #f2b179; color: #f9f6f2; }
+  .v16 { background: #f59563; color: #f9f6f2; }
+  .v32 { background: #f67c5f; color: #f9f6f2; }
+  .v64 { background: #f65e3b; color: #f9f6f2; }
+  .v128 { background: #edcf72; color: #f9f6f2; }
+  .v256 { background: #edcc61; color: #f9f6f2; }
+  .v512 { background: #edc850; color: #f9f6f2; }
+  .v1024 { background: #edc53f; color: #f9f6f2; }
+  .v2048 { background: #edc22e; color: #f9f6f2; }
+  .vsuper { background: #3c3a32; color: #f9f6f2; }
+
+  @-webkit-keyframes pop { 0% { -webkit-transform: scale(0.15); } 100% { -webkit-transform: scale(1); } }
+  @keyframes pop { 0% { transform: scale(0.15); } 100% { transform: scale(1); } }
+  @-webkit-keyframes bump { 0% { -webkit-transform: scale(1); } 45% { -webkit-transform: scale(1.18); } 100% { -webkit-transform: scale(1); } }
+  @keyframes bump { 0% { transform: scale(1); } 45% { transform: scale(1.18); } 100% { transform: scale(1); } }
+  .tile-new .tile-inner { -webkit-animation: pop 150ms ease-out; animation: pop 150ms ease-out; }
+  .tile-merged .tile-inner { -webkit-animation: bump 170ms ease-out; animation: bump 170ms ease-out; }
+
+  #overlay { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+             background: rgba(250,248,239,0.85); display: none; z-index: 10;
+             -webkit-box-orient: vertical; -webkit-box-direction: normal;
+             -webkit-box-pack: center; -webkit-box-align: center;
+             flex-direction: column; align-items: center; justify-content: center; }
+  #overlay.show { display: -webkit-box; display: flex; }
+  #ov-title { font-size: 28px; font-weight: bold; margin-bottom: 6px; }
+  #ov-desc { font-size: 14px; color: #8f7a66; margin-bottom: 14px; }
+  #ov-btns { display: -webkit-box; display: flex;
+             -webkit-box-pack: center; justify-content: center; }
+  #ov-btns button { -webkit-appearance: none; appearance: none; border: 0; outline: 0;
+    background: #8f7a66; color: #f9f6f2; font-family: inherit; font-size: 15px; font-weight: bold;
+    padding: 10px 18px; -webkit-border-radius: 6px; border-radius: 6px; margin: 0 5px; }
+  #ov-btns button.ghost { background: #bbada0; }
+
+  .backline { text-align: center; margin: 8px 0 0; }
+  .backline a { display: inline-block; font-size: 12px; color: #8f7a66; text-decoration: none;
+                padding: 6px 14px; border: 1px solid #d6cdc4; border-radius: 999px; }
+  .backline a:active { background: #eee4da; }
+  .hint { text-align: center; font-size: 12px; color: #a99c92; margin: 10px 0 0; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="title">2048</div>
+    <div class="scores">
+      <div class="score-box"><span>分数</span><strong id="score">0</strong></div>
+      <div class="score-box"><span>最高</span><strong id="best">0</strong></div>
+    </div>
+  </header>
+
+  <div class="bar">
+    <button id="btn-new" type="button">新游戏</button>
+    <button id="btn-undo" type="button">撤销</button>
+    <button id="btn-ai" type="button">AI 代打</button>
+    <button id="btn-speed" type="button">1×</button>
+    <button id="btn-step" type="button">单步</button>
+  </div>
+
+  <div id="board">
+    <div id="bg"></div>
+    <div id="tiles"></div>
+    <div id="overlay">
+      <div id="ov-title">游戏结束</div>
+      <div id="ov-desc"></div>
+      <div id="ov-btns"></div>
+    </div>
+  </div>
+
+  <p class="hint" id="status">滑动方块，或点「AI 代打」看它自己玩</p>
+  <p class="backline"><a href="../">← 返回首页</a></p>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var SIZE = 4;
+  var ANIM_MS = 110;
+  var STATE_KEY = 'g2048.state.v1';
+  var BEST_KEY = 'g2048.best.v1';
+
+  var appEl = document.getElementById('app');
+  var boardEl = document.getElementById('board');
+  var bgEl = document.getElementById('bg');
+  var tilesEl = document.getElementById('tiles');
+  var scoreEl = document.getElementById('score');
+  var bestEl = document.getElementById('best');
+  var overlayEl = document.getElementById('overlay');
+  var ovTitle = document.getElementById('ov-title');
+  var ovDesc = document.getElementById('ov-desc');
+  var ovBtns = document.getElementById('ov-btns');
+
+  var grid, tiles, score, best, uid, cell, gap, pad;
+  var animating, over, won, winnerShown, history;
+
+  /* ---------- 本地存储（不可用时静默降级） ---------- */
+  function load(k, d) {
+    try { var v = window.localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; }
+  }
+  function save(k, v) {
+    try { window.localStorage.setItem(k, v); } catch (e) {}
+  }
+
+  /* ---------- 基础工具 ---------- */
+  function emptyGrid() {
+    var g = [], r;
+    for (r = 0; r < SIZE; r++) { g.push([null, null, null, null]); }
+    return g;
+  }
+
+  function pxOf(i) { return pad + i * (cell + gap); }
+
+  /* 老设备（Android 4.x）若不支持 transform，退回 left/top 定位 */
+  var CAN_TRANSFORM = (function () {
+    try {
+      var st = document.createElement('div').style;
+      return typeof st.transform === 'string' || typeof st.webkitTransform === 'string';
+    } catch (e) { return false; }
+  })();
+
+  function setTransform(t) {
+    var x = pxOf(t.c), y = pxOf(t.r);
+    if (CAN_TRANSFORM) {
+      var v = 'translate(' + x + 'px,' + y + 'px)';
+      if (typeof t.el.style.webkitTransform === 'string') { t.el.style.webkitTransform = v; }
+      t.el.style.transform = v;
+    } else {
+      t.el.style.left = x + 'px';
+      t.el.style.top = y + 'px';
+    }
+  }
+
+  function setSize(t) {
+    t.el.style.width = cell + 'px';
+    t.el.style.height = cell + 'px';
+    var ratio = t.value < 100 ? 0.46 : (t.value < 1000 ? 0.37 : 0.29);
+    t.el.style.fontSize = Math.round(cell * ratio) + 'px';
+  }
+
+  function colorClass(v) {
+    return v > 2048 ? 'vsuper' : ('v' + v);
+  }
+
+  /* ---------- 布局 ---------- */
+  function layout() {
+    var availW = appEl.clientWidth - 28;
+    var usedH = 0, i, kids = appEl.children;
+    for (i = 0; i < kids.length; i++) {
+      if (kids[i] !== boardEl) { usedH += kids[i].offsetHeight; }
+    }
+    var availH = window.innerHeight - usedH - 40;
+    var w = Math.floor(Math.min(availW, availH, 440));
+    if (w < 220) { w = Math.floor(Math.min(availW, 440)); }
+    if (w < 120) { w = 280; }
+
+    pad = Math.round(w * 0.025);
+    gap = Math.round(w * 0.025);
+    cell = Math.floor((w - pad * 2 - gap * (SIZE - 1)) / SIZE);
+
+    boardEl.style.width = w + 'px';
+    boardEl.style.height = w + 'px';
+
+    var cells = bgEl.childNodes, n = 0, r, c;
+    for (r = 0; r < SIZE; r++) {
+      for (c = 0; c < SIZE; c++) {
+        var el = cells[n++];
+        if (!el) { continue; }
+        el.style.left = pxOf(c) + 'px';
+        el.style.top = pxOf(r) + 'px';
+        el.style.width = cell + 'px';
+        el.style.height = cell + 'px';
+      }
+    }
+    for (i = 0; i < tiles.length; i++) {
+      setSize(tiles[i]);
+      setTransform(tiles[i]);
+    }
+  }
+
+  function buildBg() {
+    var r, c, d;
+    bgEl.innerHTML = '';
+    for (r = 0; r < SIZE; r++) {
+      for (c = 0; c < SIZE; c++) {
+        d = document.createElement('div');
+        d.className = 'cellbg';
+        bgEl.appendChild(d);
+      }
+    }
+  }
+
+  /* ---------- 方块 ---------- */
+  function makeTile(value, r, c, isNew) {
+    var el = document.createElement('div');
+    el.className = 'tile' + (isNew ? ' tile-new' : '');
+    var inner = document.createElement('div');
+    inner.className = 'tile-inner ' + colorClass(value);
+    inner.appendChild(document.createTextNode(String(value)));
+    el.appendChild(inner);
+
+    var t = { value: value, r: r, c: c, el: el, id: ++uid };
+    setSize(t);
+    setTransform(t);
+    tilesEl.appendChild(el);
+    return t;
+  }
+
+  function removeTile(t) {
+    if (t.el && t.el.parentNode) { t.el.parentNode.removeChild(t.el); }
+    var i = tiles.indexOf(t);
+    if (i >= 0) { tiles.splice(i, 1); }
+  }
+
+  function applyFontAll() {
+    var i;
+    for (i = 0; i < tiles.length; i++) { setSize(tiles[i]); }
+  }
+
+  /* ---------- 随机方块 ---------- */
+  function addRandom() {
+    var empties = [], r, c;
+    for (r = 0; r < SIZE; r++) {
+      for (c = 0; c < SIZE; c++) { if (!grid[r][c]) { empties.push([r, c]); } }
+    }
+    if (!empties.length) { return null; }
+    var p = empties[Math.floor(Math.random() * empties.length)];
+    var v = Math.random() < 0.9 ? 2 : 4;
+    var t = makeTile(v, p[0], p[1], true);
+    grid[p[0]][p[1]] = t;
+    tiles.push(t);
+    return t;
+  }
+
+  /* ---------- 分数 ---------- */
+  function updateScore() {
+    scoreEl.textContent = score;
+    if (score > best) { best = score; save(BEST_KEY, String(best)); }
+    bestEl.textContent = best;
+  }
+
+  /* ---------- 状态快照 / 撤销 ---------- */
+  function snapshot() {
+    var vals = [], r, c;
+    for (r = 0; r < SIZE; r++) {
+      var row = [];
+      for (c = 0; c < SIZE; c++) { row.push(grid[r][c] ? grid[r][c].value : 0); }
+      vals.push(row);
+    }
+    return { vals: vals, score: score, won: won };
+  }
+
+  function pushHistory() {
+    history.push(snapshot());
+    if (history.length > 30) { history.shift(); }
+  }
+
+  function restore(s) {
+    var i, r, c;
+    while (tiles.length) { removeTile(tiles[tiles.length - 1]); }
+    tiles = [];
+    grid = emptyGrid();
+    score = s.score;
+    won = !!s.won;
+    for (r = 0; r < SIZE; r++) {
+      for (c = 0; c < SIZE; c++) {
+        var v = s.vals[r][c];
+        if (v) {
+          var t = makeTile(v, r, c, false);
+          grid[r][c] = t;
+          tiles.push(t);
+        }
+      }
+    }
+    over = false;
+    animating = false;
+    hideOverlay();
+    updateScore();
+    saveState();
+  }
+
+  function undo() {
+    if (aiOn) { aiStop('已撤销一步 · AI 暂停'); }
+    if (animating || !history.length) { return; }
+    restore(history.pop());
+  }
+
+  /* ---------- 存档 ---------- */
+  function saveState() {
+    save(STATE_KEY, JSON.stringify(snapshot()));
+  }
+
+  function loadState() {
+    try {
+      var raw = load(STATE_KEY, '');
+      if (!raw) { return false; }
+      var s = JSON.parse(raw);
+      if (!s || !s.vals || s.vals.length !== SIZE) { return false; }
+      var i, j;
+      for (i = 0; i < SIZE; i++) {
+        if (!s.vals[i] || s.vals[i].length !== SIZE) { return false; }
+        for (j = 0; j < SIZE; j++) {
+          var v = s.vals[i][j];
+          if (typeof v !== 'number' || v < 0) { return false; }
+        }
+      }
+      restore(s);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  /* ---------- 结束判定 ---------- */
+  function isGameOver() {
+    var r, c, t, rt, bt;
+    for (r = 0; r < SIZE; r++) {
+      for (c = 0; c < SIZE; c++) {
+        t = grid[r][c];
+        if (!t) { return false; }
+        rt = c + 1 < SIZE ? grid[r][c + 1] : null;
+        bt = r + 1 < SIZE ? grid[r + 1][c] : null;
+        if (rt && rt.value === t.value) { return false; }
+        if (bt && bt.value === t.value) { return false; }
+      }
+    }
+    return true;
+  }
+
+  /* ---------- 提示层 ---------- */
+  function hideOverlay() {
+    overlayEl.className = '';
+    ovBtns.innerHTML = '';
+  }
+
+  function showOverlay(title, desc, buttons) {
+    var i;
+    ovTitle.textContent = title;
+    ovDesc.textContent = desc || '';
+    ovBtns.innerHTML = '';
+    for (i = 0; i < buttons.length; i++) {
+      (function (b) {
+        var el = document.createElement('button');
+        el.type = 'button';
+        el.textContent = b.text;
+        if (b.ghost) { el.className = 'ghost'; }
+        el.onclick = function () { b.action(); };
+        ovBtns.appendChild(el);
+      })(buttons[i]);
+    }
+    overlayEl.className = 'show';
+  }
+
+  function showWin() {
+    showOverlay('达成 2048！', '还能继续冲更高分数', [
+      { text: '继续游戏', action: function () { hideOverlay(); } },
+      { text: '重新开始', ghost: true, action: function () { newGame(); } }
+    ]);
+  }
+
+  function showOver() {
+    showOverlay('游戏结束', '本局得分 ' + score, [
+      { text: '撤销一步', action: function () { hideOverlay(); over = false; undo(); } },
+      { text: '再来一局', ghost: true, action: function () { newGame(); } }
+    ]);
+  }
+
+  /* ---------- 移动核心 ---------- */
+  function buildLines(dir) {
+    var lines = [], i, r, c, line;
+    if (dir === 'left' || dir === 'right') {
+      for (r = 0; r < SIZE; r++) {
+        line = [];
+        for (c = 0; c < SIZE; c++) { line.push([r, c]); }
+        if (dir === 'right') { line.reverse(); }
+        lines.push(line);
+      }
+    } else {
+      for (c = 0; c < SIZE; c++) {
+        line = [];
+        for (r = 0; r < SIZE; r++) { line.push([r, c]); }
+        if (dir === 'down') { line.reverse(); }
+        lines.push(line);
+      }
+    }
+    return lines;
+  }
+
+  function finishMove(merges) {
+    var i;
+    for (i = 0; i < merges.length; i++) {
+      var mg = merges[i];
+      removeTile(mg.a);
+      removeTile(mg.b);
+      var nt = makeTile(mg.value, mg.r, mg.c, false);
+      nt.el.className += ' tile-merged';
+      grid[mg.r][mg.c] = nt;
+      tiles.push(nt);
+      if (mg.value >= 2048 && !won) { won = true; }
+    }
+    animating = false;
+    addRandom();
+    updateScore();
+    saveState();
+    if (won && !winnerShown) {
+      winnerShown = true;
+      showWin();
+      return;
+    }
+    if (isGameOver()) {
+      over = true;
+      showOver();
+    }
+  }
+
+  function applyMove(dir, animate) {
+    if (animating || over) { return false; }
+
+    var lines = buildLines(dir);
+    var newGrid = emptyGrid();
+    var moves = [], merges = [];
+    var gained = 0, changed = false;
+    var i, k, li, seq, t, target, p;
+
+    for (li = 0; li < lines.length; li++) {
+      var line = lines[li];
+      seq = [];
+      for (i = 0; i < line.length; i++) {
+        t = grid[line[i][0]][line[i][1]];
+        if (t) { seq.push(t); }
+      }
+      target = 0;
+      k = 0;
+      while (k < seq.length) {
+        if (k + 1 < seq.length && seq[k].value === seq[k + 1].value) {
+          p = line[target];
+          merges.push({ a: seq[k], b: seq[k + 1], r: p[0], c: p[1], value: seq[k].value * 2 });
+          gained += seq[k].value * 2;
+          target++;
+          k += 2;
+          changed = true;
+        } else {
+          p = line[target];
+          moves.push({ t: seq[k], r: p[0], c: p[1] });
+          if (seq[k].r !== p[0] || seq[k].c !== p[1]) { changed = true; }
+          target++;
+          k++;
+        }
+      }
+    }
+
+    if (!changed) { return false; }
+
+    pushHistory();
+
+    for (i = 0; i < moves.length; i++) {
+      newGrid[moves[i].r][moves[i].c] = moves[i].t;
+    }
+    /* 合并目标格暂时留空，动画结束后放入新方块 */
+    for (i = 0; i < merges.length; i++) {
+      newGrid[merges[i].r][merges[i].c] = null;
+    }
+
+    grid = newGrid;
+    score += gained;
+
+    if (animate) { animating = true; }
+
+    for (i = 0; i < moves.length; i++) {
+      moves[i].t.r = moves[i].r;
+      moves[i].t.c = moves[i].c;
+      setTransform(moves[i].t);
+    }
+    for (i = 0; i < merges.length; i++) {
+      merges[i].a.r = merges[i].r; merges[i].a.c = merges[i].c;
+      merges[i].b.r = merges[i].r; merges[i].b.c = merges[i].c;
+      setTransform(merges[i].a);
+      setTransform(merges[i].b);
+    }
+
+    updateScore();
+
+    if (animate) {
+      window.setTimeout(function () { finishMove(merges); }, ANIM_MS);
+    } else {
+      finishMove(merges);
+    }
+    return true;
+  }
+
+  /* 人类操作入口：手动一滑就接管 */
+  function move(dir) {
+    if (aiOn) { aiStop('你接手了 · AI 暂停'); }
+    applyMove(dir, true);
+  }
+
+  /* ---------- 新局 ---------- */
+  function newGame() {
+    var i;
+    while (tiles.length) { removeTile(tiles[tiles.length - 1]); }
+    tiles = [];
+    grid = emptyGrid();
+    score = 0;
+    over = false;
+    won = false;
+    winnerShown = false;
+    history = [];
+    animating = false;
+    hideOverlay();
+    addRandom();
+    addRandom();
+    updateScore();
+    saveState();
+  }
+
+  /* ---------- 输入 ---------- */
+  var supportsPassive = false;
+  try {
+    var opts = Object.defineProperty({}, 'passive', {
+      get: function () { supportsPassive = true; return false; }
+    });
+    window.addEventListener('g2048test', null, opts);
+    window.removeEventListener('g2048test', null, opts);
+  } catch (e) {}
+  var nonPassive = supportsPassive ? { passive: false } : false;
+
+  var startX = 0, startY = 0, startT = 0, tracking = false;
+
+  boardEl.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 1) { tracking = false; return; }
+    tracking = true;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    startT = new Date().getTime();
+  }, false);
+
+  boardEl.addEventListener('touchmove', function (e) {
+    if (tracking) { e.preventDefault(); }
+  }, nonPassive);
+
+  boardEl.addEventListener('touchend', function (e) {
+    if (!tracking) { return; }
+    tracking = false;
+    var t = e.changedTouches[0];
+    if (!t) { return; }
+    var dx = t.clientX - startX;
+    var dy = t.clientY - startY;
+    var adx = dx < 0 ? -dx : dx;
+    var ady = dy < 0 ? -dy : dy;
+    if (adx < 20 && ady < 20) { return; }
+    if (adx > ady) { move(dx > 0 ? 'right' : 'left'); }
+    else { move(dy > 0 ? 'down' : 'up'); }
+  }, false);
+
+  boardEl.addEventListener('touchcancel', function () { tracking = false; }, false);
+
+  var KEYMAP = {
+    37: 'left', 38: 'up', 39: 'right', 40: 'down',
+    65: 'left', 87: 'up', 68: 'right', 83: 'down'
+  };
+  document.addEventListener('keydown', function (e) {
+    var k = e.keyCode || e.which;
+    var d = KEYMAP[k];
+    if (d) {
+      if (e.preventDefault) { e.preventDefault(); }
+      move(d);
+    } else if (k === 8) {
+      if (e.preventDefault) { e.preventDefault(); }
+      undo();
+    }
+  }, false);
+
+  document.getElementById('btn-new').addEventListener('click', function () { newGame(); }, false);
+  document.getElementById('btn-undo').addEventListener('click', function () { undo(); }, false);
+
+  window.addEventListener('resize', function () { layout(); }, false);
+  window.addEventListener('orientationchange', function () {
+    window.setTimeout(layout, 250);
+  }, false);
+
+
+  /* ---------- AI 代打（与人类共用同一盘棋，可随时撤销） ---------- */
+  var AI_DELAY = [520, 300, 190, 120];
+  var AI_LABEL = ['0.5×', '1×', '2×', '3×'];
+  var AI_DIRTXT = { left: '← 左', right: '→ 右', up: '↑ 上', down: '↓ 下' };
+  var aiOn = false, aiSpeed = 1, aiSteps = 0, aiTimer = null;
+
+  function simMove(v, dir) {
+    var out = [[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+    var i, j, line, seq, res, m;
+    for (i = 0; i < 4; i++) {
+      line = [];
+      if (dir === 'left')  { for (j = 0; j < 4; j++) { line.push(v[i][j]); } }
+      if (dir === 'right') { for (j = 3; j >= 0; j--) { line.push(v[i][j]); } }
+      if (dir === 'up')    { for (j = 0; j < 4; j++) { line.push(v[j][i]); } }
+      if (dir === 'down')  { for (j = 3; j >= 0; j--) { line.push(v[j][i]); } }
+      seq = [];
+      for (j = 0; j < line.length; j++) { if (line[j]) { seq.push(line[j]); } }
+      res = []; m = 0;
+      while (m < seq.length) {
+        if (m + 1 < seq.length && seq[m] === seq[m + 1]) { res.push(seq[m] * 2); m += 2; }
+        else { res.push(seq[m]); m += 1; }
+      }
+      while (res.length < 4) { res.push(0); }
+      for (j = 0; j < 4; j++) {
+        if (dir === 'left')  { out[i][j] = res[j]; }
+        if (dir === 'right') { out[i][3 - j] = res[j]; }
+        if (dir === 'up')    { out[j][i] = res[j]; }
+        if (dir === 'down')  { out[3 - j][i] = res[j]; }
+      }
+    }
+    return out;
+  }
+
+  function sameBoard(a, b) {
+    var r, c;
+    for (r = 0; r < 4; r++) {
+      for (c = 0; c < 4; c++) { if (a[r][c] !== b[r][c]) { return false; } }
+    }
+    return true;
+  }
+
+  /* 蛇形权重：大数尽量留在左上角，沿蛇形递减 */
+  function snake(a) {
+    var s = 0, w = 1, r, j, x;
+    for (r = 0; r < 4; r++) {
+      for (j = 0; j < 4; j++) {
+        x = a[r][r % 2 ? 3 - j : j];
+        s += w * x + (x ? 0 : 0.04);
+        w *= 0.72;
+      }
+    }
+    return s;
+  }
+
+  /* 一层前瞻：走完之后，看对手（随机块）怎么放都得不了便宜 */
+  function lookahead(a) {
+    var best = -1e9, i, b, v;
+    for (i = 0; i < 4; i++) {
+      b = simMove(a, AI_DIRS[i]);
+      if (sameBoard(a, b)) { continue; }
+      v = snake(b);
+      if (v > best) { best = v; }
+    }
+    return best;
+  }
+
+  var AI_DIRS = ['left', 'up', 'right', 'down'];
+
+  function bestMove(a) {
+    var bestScore = -1e9, bestDir = null;
+    var i, j, k, b, s, n;
+    for (i = 0; i < 4; i++) {
+      b = simMove(a, AI_DIRS[i]);
+      if (sameBoard(a, b)) { continue; }
+      s = 0; n = 0;
+      for (j = 0; j < 4; j++) {
+        for (k = 0; k < 4; k++) {
+          if (!b[j][k]) {
+            b[j][k] = 2;
+            s += lookahead(b);
+            b[j][k] = 0;
+            n++;
+          }
+        }
+      }
+      if (n) { s = s / n; }
+      if (s > bestScore) { bestScore = s; bestDir = AI_DIRS[i]; }
+    }
+    return bestDir;
+  }
+
+  function status(txt) {
+    var el = document.getElementById('status');
+    if (el) { el.textContent = txt; }
+  }
+
+  function aiPaint() {
+    var b = document.getElementById('btn-ai');
+    b.textContent = aiOn ? '停止 AI' : 'AI 代打';
+    b.className = aiOn ? 'on' : '';
+  }
+
+  function aiSchedule(ms) {
+    if (aiTimer) { window.clearTimeout(aiTimer); }
+    aiTimer = window.setTimeout(aiLoop, ms);
+  }
+
+  function aiStop(msg) {
+    aiOn = false;
+    if (aiTimer) { window.clearTimeout(aiTimer); aiTimer = null; }
+    aiPaint();
+    if (msg) { status(msg); }
+  }
+
+  function aiLoop() {
+    aiTimer = null;
+    if (!aiOn) { return; }
+    if (over) { aiStop('游戏结束 · AI 共走 ' + aiSteps + ' 步'); return; }
+    if (animating || overlayEl.className === 'show' || document.hidden) {
+      aiSchedule(150);
+      return;
+    }
+    var d = bestMove(snapshot().vals);
+    if (!d) { aiStop('没有可走的步 · AI 停下'); return; }
+    aiSteps++;
+    status('AI 第 ' + aiSteps + ' 步 ' + AI_DIRTXT[d] + ' · 速度 ' + AI_LABEL[aiSpeed]);
+    applyMove(d, true);
+    aiSchedule(AI_DELAY[aiSpeed]);
+  }
+
+  /* ---------- 工具栏 ---------- */
+  var btnAI = document.getElementById('btn-ai');
+  var btnSpeed = document.getElementById('btn-speed');
+  var btnStep = document.getElementById('btn-step');
+
+  btnAI.addEventListener('click', function () {
+    if (aiOn) {
+      aiStop('AI 已停止 · 该你了');
+    } else {
+      aiSteps = 0;
+      aiOn = true;
+      aiPaint();
+      status('AI 开始思考…');
+      aiSchedule(80);
+    }
+  }, false);
+
+  btnSpeed.addEventListener('click', function () {
+    aiSpeed = (aiSpeed + 1) % 4;
+    btnSpeed.textContent = AI_LABEL[aiSpeed];
+    if (aiOn) { aiSchedule(60); }
+  }, false);
+
+  btnStep.addEventListener('click', function () {
+    if (aiOn) { aiStop(); }
+    if (animating || over || overlayEl.className === 'show') { return; }
+    var d = bestMove(snapshot().vals);
+    if (!d) { status('没有可走的步了'); return; }
+    aiSteps++;
+    status('AI 单步 ' + AI_DIRTXT[d] + ' · 第 ' + aiSteps + ' 步');
+    applyMove(d, true);
+  }, false);
+
+  btnSpeed.textContent = AI_LABEL[aiSpeed];
+  aiPaint();
+
+  /* ---------- 启动 ---------- */
+  function boot() {
+    best = parseInt(load(BEST_KEY, '0'), 10) || 0;
+    grid = emptyGrid();
+    tiles = [];
+    score = 0;
+    uid = 0;
+    over = false;
+    won = false;
+    winnerShown = false;
+    history = [];
+    animating = false;
+
+    buildBg();
+    layout();
+
+    bestEl.textContent = best;
+    if (!loadState()) { newGame(); }
+    else { layout(); }
+  }
+
+
+  boot();
+
+  /* 调试/测试接口（不影响玩法） */
+  window.__2048 = {
+    move: function (d) { applyMove(d, false); },
+    reset: function () { newGame(); },
+    aiStep: function () {
+      var d = bestMove(snapshot().vals);
+      if (!d) { return null; }
+      applyMove(d, false);
+      return d;
+    },
+    load: function (vals, sc) { restore({ vals: vals, score: sc || 0, won: false }); },
+    undo: function () { undo(); },
+    state: function () {
+      var vals = [], r, c;
+      for (r = 0; r < SIZE; r++) {
+        var row = [];
+        for (c = 0; c < SIZE; c++) { row.push(grid[r][c] ? grid[r][c].value : 0); }
+        vals.push(row);
+      }
+      return vals;
+    },
+    check: function () {
+      var r, c, cnt = 0, sum = 0;
+      for (r = 0; r < SIZE; r++) {
+        for (c = 0; c < SIZE; c++) {
+          if (grid[r][c]) {
+            cnt++;
+            sum += grid[r][c].value;
+            if (tiles.indexOf(grid[r][c]) < 0) { return 'grid tile not in list'; }
+          }
+        }
+      }
+      return 'ok tiles=' + tiles.length + ' grid=' + cnt + ' sum=' + sum + ' score=' + score;
+    }
+  };
+})();
+</script>
+
+</body>
+</html>
